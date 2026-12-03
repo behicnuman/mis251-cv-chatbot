@@ -81,8 +81,14 @@ async function callGemini(payload) {
       const data = await response.json();
 
       if (response.ok) {
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (text) {
+        const parts = data?.candidates?.[0]?.content?.parts;
+        const text = Array.isArray(parts)
+          ? parts
+              .filter((part) => !part?.thought && typeof part?.text === 'string')
+              .map((part) => part.text)
+              .join('')
+          : '';
+        if (text.trim()) {
           return { text, model };
         }
         lastError = new Error(`Model ${model} returned an empty response.`);
@@ -380,7 +386,7 @@ ${JSON.stringify(activeCv, null, 2)}`;
       contents: sanitizedHistory,
       generationConfig: {
         temperature: 0.35,
-        maxOutputTokens: 1024
+        maxOutputTokens: 2048
       }
     });
 
