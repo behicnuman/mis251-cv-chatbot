@@ -9,6 +9,7 @@
   let isCustomCv = false;
   let chatHistory = [];
   let isSendingChat = false;
+  let sectionObserver = null;
 
   // DOM References
   const el = {
@@ -23,6 +24,11 @@
     cvName: document.getElementById('cv-name'),
     cvTitle: document.getElementById('cv-title'),
     cvContacts: document.getElementById('cv-contacts'),
+    sectionNavList: document.getElementById('section-nav-list'),
+    sidebarPrompts: document.getElementById('sidebar-prompts'),
+    btnOpenChatInline: document.getElementById('btn-open-chat-inline'),
+    cvHighlights: document.getElementById('cv-highlights'),
+
     sectionSummary: document.getElementById('section-summary'),
     cvSummary: document.getElementById('cv-summary'),
     sectionExperience: document.getElementById('section-experience'),
@@ -90,9 +96,6 @@
     return first || 'Candidate';
   }
 
-  /**
-   * Formats escaped bot text with basic **bold** and bullet lists safely.
-   */
   function formatBotMessage(rawText) {
     const escaped = escapeHtml(rawText);
     const lines = escaped.split(/\r?\n/);
@@ -173,6 +176,68 @@
     el.cvContacts.innerHTML = items.join('');
   }
 
+  function renderHighlights(cv) {
+    const items = [];
+
+    if (Array.isArray(cv.education) && cv.education.length > 0) {
+      const edu = cv.education[0];
+      items.push({
+        kicker: 'Education',
+        value: edu.institution || edu.degree
+      });
+    }
+
+    if (Array.isArray(cv.experience) && cv.experience.length > 0) {
+      const topCompanies = cv.experience
+        .slice(0, 2)
+        .map((e) => e.company)
+        .filter(Boolean)
+        .join(' & ');
+      items.push({
+        kicker: 'Recent Experience',
+        value: topCompanies || cv.experience[0].role
+      });
+    }
+
+    const techSkills = cv.skills?.programmingAndTools || [];
+    const compSkills = cv.skills?.coreCompetencies || [];
+    if (!isCustomCv && /xAI/i.test(JSON.stringify(cv.experience || []))) {
+      items.push({
+        kicker: 'AI Track Record',
+        value: '1,200+ LLM Evaluations (RLHF)'
+      });
+    } else if (techSkills.length > 0) {
+      items.push({
+        kicker: 'Key Stack',
+        value: techSkills.slice(0, 3).join(' · ')
+      });
+    } else if (compSkills.length > 0) {
+      items.push({
+        kicker: 'Core Focus',
+        value: compSkills.slice(0, 2).join(' · ')
+      });
+    }
+
+    if (items.length < 2) {
+      el.cvHighlights.classList.add('hidden');
+      el.cvHighlights.innerHTML = '';
+      return;
+    }
+
+    el.cvHighlights.classList.remove('hidden');
+    el.cvHighlights.innerHTML = items
+      .slice(0, 3)
+      .map(
+        (item) => `
+        <div class="highlight-item">
+          <div class="highlight-kicker">${escapeHtml(item.kicker)}</div>
+          <div class="highlight-value">${escapeHtml(item.value)}</div>
+        </div>
+      `
+      )
+      .join('');
+  }
+
   function renderTimelineEntries(entries, config) {
     return entries
       .map((item) => {
@@ -180,6 +245,7 @@
         const secondaryOrg = escapeHtml(item[config.orgKey] || '');
         const period = escapeHtml(item.period || '');
         const location = escapeHtml(item.location || '');
+        const isCurrent = /present|current|ongoing|now/i.test(item.period || '');
         const bullets = Array.isArray(item[config.bulletsKey]) ? item[config.bulletsKey] : [];
         const description = item.description ? `<p class="entry-desc">${escapeHtml(item.description)}</p>` : '';
         const techTags =
@@ -197,7 +263,7 @@
           : '';
 
         return `
-          <article class="entry-item">
+          <article class="entry-item ${isCurrent ? 'is-current' : ''}">
             <div class="entry-header">
               <div class="entry-primary">
                 <h3 class="entry-role">${primaryTitle}${linkHtml}</h3>
@@ -250,10 +316,74 @@
       .join('');
   }
 
+  function renderSectionNav() {
+    const sections = [
+      { id: 'section-summary', label: 'Summary', visible: !el.sectionSummary.classList.contains('hidden') },
+      { id: 'section-experience', label: 'Experience', visible: !el.sectionExperience.classList.contains('hidden') },
+      { id: 'section-education', label: 'Education', visible: !el.sectionEducation.classList.contains('hidden') },
+      { id: 'section-projects', label: 'Projects', visible: !el.sectionProjects.classList.contains('hidden') },
+      { id: 'section-extracurriculars', label: 'Volunteering', visible: !el.sectionExtracurriculars.classList.contains('hidden') },
+      { id: 'section-skills', label: 'Skills & Languages', visible: !el.sectionSkills.classList.contains('hidden') }
+    ].filter((s) => s.visible);
+
+    el.sectionNavList.innerHTML = sections
+      .map(
+        (s, idx) => `
+        <li>
+          <a href="#${s.id}" class="section-nav-link ${idx === 0 ? 'is-active' : ''}" data-target="${s.id}">
+            <span>${escapeHtml(s.label)}</span>
+          </a>
+        </li>
+      `
+      )
+      .join('');
+
+    setupScrollSpy(sections.map((s) => s.id));
+  }
+
+  function setupScrollSpy(sectionIds) {
+    if (sectionObserver) {
+      sectionObserver.disconnect();
+    }
+    if (!('IntersectionObserver' in window) || !sectionIds.length) return;
+
+    const setActiveLink = (id) => {
+      const links = el.sectionNavList.querySelectorAll('.section-nav-link');
+      links.forEach((link) => {
+        link.classList.toggle('is-active', link.getAttribute('data-target') === id);
+      });
+    };
+
+    sectionObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveLink(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 }
+    );
+
+    sectionIds.forEach((id) => {
+      const node = document.getElementById(id);
+      if (node) sectionObserver.observe(node);
+    });
+  }
+
+  function renderSidebarPrompts(questions) {
+    const list = Array.isArray(questions) ? questions.slice(0, 3) : [];
+    el.sidebarPrompts.innerHTML = list
+      .map(
+        (q) =>
+          `<button type="button" class="sidebar-prompt-btn" data-question="${escapeHtml(q)}">${escapeHtml(q)}</button>`
+      )
+      .join('');
+  }
+
   function renderCv(cv) {
     activeCvData = cv;
 
-    // Update Page Metadata & Toolbar
     document.title = `${cv.name} — Interactive CV & AI Assistant`;
     el.topbarName.textContent = cv.name;
     el.brandMonogram.textContent = getInitials(cv.name);
@@ -268,13 +398,12 @@
       el.btnResetCv.classList.add('hidden');
     }
 
-    // Hero
     el.cvName.textContent = cv.name || 'Candidate';
     el.cvTitle.textContent = cv.title || '';
     el.cvTitle.classList.toggle('hidden', !cv.title);
     renderContacts(cv);
+    renderHighlights(cv);
 
-    // Summary
     if (cv.summary) {
       el.sectionSummary.classList.remove('hidden');
       el.cvSummary.textContent = cv.summary;
@@ -282,7 +411,6 @@
       el.sectionSummary.classList.add('hidden');
     }
 
-    // Work Experience
     if (Array.isArray(cv.experience) && cv.experience.length > 0) {
       el.sectionExperience.classList.remove('hidden');
       el.cvExperience.innerHTML = renderTimelineEntries(cv.experience, {
@@ -295,7 +423,6 @@
       el.cvExperience.innerHTML = '';
     }
 
-    // Education
     if (Array.isArray(cv.education) && cv.education.length > 0) {
       el.sectionEducation.classList.remove('hidden');
       el.cvEducation.innerHTML = renderTimelineEntries(cv.education, {
@@ -308,7 +435,6 @@
       el.cvEducation.innerHTML = '';
     }
 
-    // Projects
     if (Array.isArray(cv.projects) && cv.projects.length > 0) {
       el.sectionProjects.classList.remove('hidden');
       el.cvProjects.innerHTML = renderTimelineEntries(cv.projects, {
@@ -321,7 +447,6 @@
       el.cvProjects.innerHTML = '';
     }
 
-    // Extracurriculars
     if (Array.isArray(cv.extracurriculars) && cv.extracurriculars.length > 0) {
       el.sectionExtracurriculars.classList.remove('hidden');
       el.cvExtracurriculars.innerHTML = renderTimelineEntries(cv.extracurriculars, {
@@ -334,14 +459,14 @@
       el.cvExtracurriculars.innerHTML = '';
     }
 
-    // Skills
     renderSkills(cv.skills);
+    renderSectionNav();
 
-    // Update Chatbot Header & Quick Questions
     const firstName = getFirstName(cv.name);
     el.chatTitle.textContent = `${firstName}'s CV Assistant`;
     el.chatSubtitleText.textContent = isCustomCv ? 'Grounded in uploaded PDF' : 'Grounded in active CV';
     renderQuickQuestions(cv.suggestedQuestions || []);
+    renderSidebarPrompts(cv.suggestedQuestions || []);
   }
 
   /* ========================================================================
@@ -582,6 +707,18 @@
     el.btnPrintCv.addEventListener('click', () => window.print());
     el.btnResetCv.addEventListener('click', resetToDefaultCv);
 
+    // Inline sidebar AI callout controls
+    el.btnOpenChatInline.addEventListener('click', openChatPanel);
+    el.sidebarPrompts.addEventListener('click', (e) => {
+      const btn = e.target.closest('.sidebar-prompt-btn');
+      if (!btn) return;
+      const question = btn.getAttribute('data-question');
+      if (question) {
+        openChatPanel();
+        sendChatMessage(question);
+      }
+    });
+
     // Upload modal controls
     el.btnUploadCv.addEventListener('click', openUploadModal);
     el.btnCloseModal.addEventListener('click', closeUploadModal);
@@ -595,7 +732,6 @@
       }
     });
 
-    // Dropzone interactions
     el.dropzone.addEventListener('click', () => el.pdfFileInput.click());
     el.dropzone.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {

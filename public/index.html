@@ -8,12 +8,11 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="/styles.css" />
 
   <script>
-    // Apply saved or preferred theme before first paint to avoid flicker
     (function () {
       try {
         var saved = localStorage.getItem('cv-theme');
@@ -83,54 +82,83 @@
     </div>
   </nav>
 
-  <!-- Main CV Document -->
+  <!-- Main Two-Column Editorial Layout -->
   <main class="page-wrapper">
-    <article class="cv-sheet" id="cv-root" aria-live="polite">
-      <!-- Hero / Header -->
-      <header class="cv-hero" id="cv-hero">
-        <div class="hero-main">
-          <h1 class="cv-name" id="cv-name">Behiç Numan Oruç</h1>
-          <p class="cv-title" id="cv-title">Management Information Systems Student &amp; AI Data Specialist</p>
+    <div class="editorial-layout" id="cv-root" aria-live="polite">
+      <!-- Left Sticky Sidebar: Identity, Contacts, Section Nav, AI Prompt Callout -->
+      <aside class="cv-sidebar">
+        <div class="sidebar-card">
+          <header class="cv-hero" id="cv-hero">
+            <h1 class="cv-name" id="cv-name">Behiç Numan Oruç</h1>
+            <p class="cv-title" id="cv-title">Management Information Systems Student &amp; AI Data Specialist</p>
+            <div class="cv-contacts" id="cv-contacts"></div>
+          </header>
+
+          <!-- Section Quick Navigation -->
+          <nav class="section-nav no-print" id="section-nav" aria-label="CV sections">
+            <p class="sidebar-label">Sections</p>
+            <ul class="section-nav-list" id="section-nav-list"></ul>
+          </nav>
+
+          <!-- In-Page AI Chatbot Callout -->
+          <div class="ai-callout no-print" id="ai-callout">
+            <div class="ai-callout-header">
+              <span class="ai-callout-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                Ask AI Assistant
+              </span>
+              <button type="button" class="ai-callout-open" id="btn-open-chat-inline">Open chat &rarr;</button>
+            </div>
+            <p class="ai-callout-desc">Try a quick question grounded in this CV:</p>
+            <div class="ai-callout-prompts" id="sidebar-prompts"></div>
+          </div>
         </div>
-        <div class="cv-contacts" id="cv-contacts"></div>
-      </header>
+      </aside>
 
-      <!-- Professional Summary -->
-      <section class="cv-section" id="section-summary">
-        <h2 class="section-heading">Professional Summary</h2>
-        <p class="summary-text" id="cv-summary"></p>
-      </section>
+      <!-- Right Column: Main CV Content Sheet -->
+      <article class="cv-sheet">
+        <!-- Dynamic 3-Point Highlight Strip -->
+        <div class="highlights-strip hidden" id="cv-highlights"></div>
 
-      <!-- Work Experience -->
-      <section class="cv-section" id="section-experience">
-        <h2 class="section-heading">Work Experience</h2>
-        <div class="timeline-list" id="cv-experience"></div>
-      </section>
+        <!-- Professional Summary -->
+        <section class="cv-section" id="section-summary">
+          <h2 class="section-heading">Professional Summary</h2>
+          <p class="summary-text" id="cv-summary"></p>
+        </section>
 
-      <!-- Education -->
-      <section class="cv-section" id="section-education">
-        <h2 class="section-heading">Education</h2>
-        <div class="timeline-list" id="cv-education"></div>
-      </section>
+        <!-- Work Experience (Vertical Timeline) -->
+        <section class="cv-section" id="section-experience">
+          <h2 class="section-heading">Work Experience</h2>
+          <div class="timeline-list timeline-track" id="cv-experience"></div>
+        </section>
 
-      <!-- Projects (dynamically shown when present) -->
-      <section class="cv-section hidden" id="section-projects">
-        <h2 class="section-heading">Projects</h2>
-        <div class="timeline-list" id="cv-projects"></div>
-      </section>
+        <!-- Education -->
+        <section class="cv-section" id="section-education">
+          <h2 class="section-heading">Education</h2>
+          <div class="timeline-list timeline-track" id="cv-education"></div>
+        </section>
 
-      <!-- Extracurricular Activities & Volunteering -->
-      <section class="cv-section hidden" id="section-extracurriculars">
-        <h2 class="section-heading">Extracurricular Activities &amp; Volunteering</h2>
-        <div class="timeline-list" id="cv-extracurriculars"></div>
-      </section>
+        <!-- Projects (dynamically shown when present) -->
+        <section class="cv-section hidden" id="section-projects">
+          <h2 class="section-heading">Projects</h2>
+          <div class="timeline-list" id="cv-projects"></div>
+        </section>
 
-      <!-- Skills & Languages -->
-      <section class="cv-section" id="section-skills">
-        <h2 class="section-heading">Skills &amp; Languages</h2>
-        <div class="skills-grid" id="cv-skills"></div>
-      </section>
-    </article>
+        <!-- Extracurricular Activities & Volunteering -->
+        <section class="cv-section hidden" id="section-extracurriculars">
+          <h2 class="section-heading">Extracurricular Activities &amp; Volunteering</h2>
+          <div class="timeline-list" id="cv-extracurriculars"></div>
+        </section>
+
+        <!-- Skills & Languages -->
+        <section class="cv-section" id="section-skills">
+          <h2 class="section-heading">Skills &amp; Languages</h2>
+          <div class="skills-grid" id="cv-skills"></div>
+        </section>
+      </article>
+    </div>
 
     <footer class="page-footer no-print">
       <p>Interactive CV &amp; AI Assistant &middot; Upload any PDF resume to explore it with Gemini AI</p>

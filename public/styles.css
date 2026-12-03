@@ -1,15 +1,15 @@
 /* ==========================================================================
-   Design Tokens — Modern & Minimalist (Light & Dark Themes)
+   Design Tokens — Editorial Minimalist (Light & Dark Themes)
    ========================================================================== */
 :root {
-  --bg-canvas: hsl(210, 25%, 97%);
+  --bg-canvas: hsl(210, 24%, 97%);
   --bg-surface: hsl(0, 0%, 100%);
   --bg-subtle: hsl(214, 24%, 94%);
   --bg-hover: hsl(214, 22%, 90%);
-  --bg-glass: hsla(210, 25%, 97%, 0.85);
+  --bg-glass: hsla(210, 24%, 97%, 0.86);
 
   --text-primary: hsl(222, 35%, 12%);
-  --text-secondary: hsl(218, 16%, 36%);
+  --text-secondary: hsl(218, 16%, 35%);
   --text-muted: hsl(216, 13%, 52%);
 
   --border: hsl(214, 20%, 88%);
@@ -17,7 +17,7 @@
 
   --accent: hsl(216, 78%, 44%);
   --accent-hover: hsl(216, 82%, 38%);
-  --accent-soft: hsla(216, 78%, 44%, 0.09);
+  --accent-soft: hsla(216, 78%, 44%, 0.08);
   --accent-text: hsl(0, 0%, 100%);
 
   --success: hsl(156, 62%, 38%);
@@ -25,7 +25,7 @@
   --danger-soft: hsla(356, 72%, 48%, 0.1);
 
   --shadow-sm: 0 1px 2px hsla(222, 35%, 12%, 0.04);
-  --shadow-sheet: 0 10px 35px -10px hsla(222, 35%, 12%, 0.08), 0 1px 3px hsla(222, 35%, 12%, 0.04);
+  --shadow-sheet: 0 12px 38px -12px hsla(222, 35%, 12%, 0.07), 0 1px 3px hsla(222, 35%, 12%, 0.04);
   --shadow-float: 0 18px 48px -12px hsla(222, 35%, 12%, 0.22), 0 4px 12px hsla(222, 35%, 12%, 0.08);
 
   --radius-sm: 8px;
@@ -33,6 +33,7 @@
   --radius-lg: 16px;
   --radius-full: 9999px;
 
+  --font-serif: 'Instrument Serif', Georgia, serif;
   --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
@@ -45,7 +46,7 @@
   --bg-surface: hsl(222, 20%, 12%);
   --bg-subtle: hsl(222, 18%, 17%);
   --bg-hover: hsl(222, 18%, 22%);
-  --bg-glass: hsla(222, 22%, 8%, 0.86);
+  --bg-glass: hsla(222, 22%, 8%, 0.88);
 
   --text-primary: hsl(210, 22%, 94%);
   --text-secondary: hsl(214, 15%, 74%);
@@ -56,7 +57,7 @@
 
   --accent: hsl(204, 82%, 58%);
   --accent-hover: hsl(204, 88%, 65%);
-  --accent-soft: hsla(204, 82%, 58%, 0.14);
+  --accent-soft: hsla(204, 82%, 58%, 0.13);
   --accent-text: hsl(222, 30%, 10%);
 
   --success: hsl(156, 62%, 50%);
@@ -64,7 +65,7 @@
   --danger-soft: hsla(356, 78%, 64%, 0.14);
 
   --shadow-sm: 0 1px 2px hsla(0, 0%, 0%, 0.25);
-  --shadow-sheet: 0 16px 45px -12px hsla(0, 0%, 0%, 0.5), 0 0 0 1px var(--border);
+  --shadow-sheet: 0 16px 45px -12px hsla(0, 0%, 0%, 0.45), 0 0 0 1px var(--border);
   --shadow-float: 0 22px 54px -12px hsla(0, 0%, 0%, 0.65), 0 0 0 1px var(--border);
 }
 
@@ -134,7 +135,6 @@ button {
   border: 0;
 }
 
-/* Theme toggle icon visibility */
 [data-theme="light"] .icon-sun { display: none; }
 [data-theme="dark"] .icon-moon { display: none; }
 
@@ -152,9 +152,9 @@ button {
 }
 
 .topbar-inner {
-  max-width: 920px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 12px 20px;
+  padding: 11px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -207,7 +207,7 @@ button {
   font-weight: 500;
   color: var(--text-muted);
   background: var(--bg-subtle);
-  padding: 2px 8px;
+  padding: 2px 9px;
   border-radius: var(--radius-full);
   white-space: nowrap;
 }
@@ -290,58 +290,77 @@ button {
 }
 
 /* ==========================================================================
-   Main CV Sheet
+   Two-Column Editorial Layout
    ========================================================================== */
 .page-wrapper {
-  max-width: 920px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 32px 20px 100px;
+  padding: 32px 24px 100px;
 }
 
-.cv-sheet {
+.editorial-layout {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+/* Left Sticky Sidebar */
+.cv-sidebar {
+  position: sticky;
+  top: 82px;
+}
+
+.sidebar-card {
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sheet);
-  padding: 48px 52px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
   transition: background-color var(--transition), border-color var(--transition);
 }
 
-/* Hero / Header */
 .cv-hero {
-  padding-bottom: 28px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
 }
 
 .cv-name {
-  font-size: clamp(1.75rem, 3.5vw, 2.35rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
 }
 
 .cv-title {
-  margin-top: 6px;
-  font-size: 1.05rem;
+  margin-top: 8px;
+  font-size: 14px;
   font-weight: 500;
+  line-height: 1.45;
   color: var(--accent);
 }
 
 .cv-contacts {
   margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px 20px;
+  flex-direction: column;
+  gap: 9px;
 }
 
 .contact-item {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13.5px;
+  gap: 9px;
+  font-size: 13px;
   color: var(--text-secondary);
+  word-break: break-word;
 }
 
 .contact-item svg {
@@ -357,11 +376,181 @@ a.contact-item:hover svg {
   color: var(--accent);
 }
 
-/* CV Sections */
-.cv-section {
+/* Section Quick Navigation */
+.sidebar-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.section-nav {
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.section-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.section-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.section-nav-link:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.section-nav-link.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* In-Page AI Chatbot Callout */
+.ai-callout {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border);
+}
+
+.ai-callout-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ai-callout-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ai-callout-title svg {
+  color: var(--accent);
+}
+
+.ai-callout-open {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.ai-callout-open:hover {
+  text-decoration: underline;
+}
+
+.ai-callout-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.ai-callout-prompts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-prompt-btn {
+  width: 100%;
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.4;
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+}
+
+.sidebar-prompt-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ==========================================================================
+   Right Column — Main CV Content Sheet
+   ========================================================================== */
+.cv-sheet {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sheet);
+  padding: 40px 44px;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+/* 3-Item Highlight Strip */
+.highlights-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
   padding-bottom: 28px;
   margin-bottom: 28px;
   border-bottom: 1px solid var(--border);
+}
+
+.highlight-item {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border);
+}
+
+.highlight-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.highlight-value {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+/* CV Sections */
+.cv-section {
+  scroll-margin-top: 84px;
+  padding-bottom: 30px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--border);
+  animation: fadeSlideIn 260ms ease-out both;
 }
 
 .cv-section:last-child {
@@ -371,18 +560,18 @@ a.contact-item:hover svg {
 }
 
 .section-heading {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.09em;
   color: var(--text-muted);
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .summary-text {
   color: var(--text-secondary);
   font-size: 15px;
-  line-height: 1.72;
+  line-height: 1.74;
 }
 
 /* Timeline / Experience & Education Items */
@@ -390,6 +579,44 @@ a.contact-item:hover svg {
   display: flex;
   flex-direction: column;
   gap: 24px;
+}
+
+.timeline-track {
+  position: relative;
+  padding-left: 22px;
+}
+
+.timeline-track::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--border-strong);
+}
+
+.timeline-track .entry-item {
+  position: relative;
+}
+
+.timeline-track .entry-item::before {
+  content: '';
+  position: absolute;
+  left: -21px;
+  top: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 2px solid var(--border-strong);
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.timeline-track .entry-item.is-current::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 .entry-item {
@@ -411,14 +638,14 @@ a.contact-item:hover svg {
 
 .entry-role {
   font-family: var(--font-display);
-  font-size: 1.04rem;
+  font-size: 1.03rem;
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.35;
 }
 
 .entry-org {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--text-secondary);
   margin-top: 2px;
@@ -431,7 +658,7 @@ a.contact-item:hover svg {
 
 .entry-period {
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--text-secondary);
   white-space: nowrap;
 }
@@ -453,7 +680,7 @@ a.contact-item:hover svg {
 
 .entry-bullets li {
   font-size: 14.5px;
-  line-height: 1.6;
+  line-height: 1.62;
 }
 
 .entry-bullets li::marker {
@@ -463,7 +690,7 @@ a.contact-item:hover svg {
 .entry-desc {
   font-size: 14.5px;
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.62;
 }
 
 .tag-row {
@@ -476,8 +703,8 @@ a.contact-item:hover svg {
 /* Skills Grid */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
 }
 
 .skill-group {
@@ -509,10 +736,16 @@ a.contact-item:hover svg {
   border: 1px solid var(--border);
   padding: 4px 10px;
   border-radius: var(--radius-full);
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.skill-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
 }
 
 .page-footer {
-  margin-top: 20px;
+  margin-top: 24px;
   text-align: center;
   font-size: 12.5px;
   color: var(--text-muted);
@@ -815,7 +1048,6 @@ a.contact-item:hover svg {
   margin-top: 3px;
 }
 
-/* Typing indicator */
 .typing-dots {
   display: inline-flex;
   align-items: center;
@@ -834,7 +1066,6 @@ a.contact-item:hover svg {
 .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
 .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
 
-/* Quick Questions */
 .quick-questions {
   padding: 8px 12px;
   border-top: 1px solid var(--border);
@@ -868,7 +1099,6 @@ a.contact-item:hover svg {
   border-color: var(--accent);
 }
 
-/* Chat Input Form */
 .chat-form {
   padding: 10px 12px;
   border-top: 1px solid var(--border);
@@ -926,7 +1156,7 @@ a.contact-item:hover svg {
 }
 
 /* ==========================================================================
-   Animations & Responsive
+   Animations & Responsive Breakpoints
    ========================================================================== */
 @keyframes spin {
   to { transform: rotate(360deg); }
@@ -935,6 +1165,11 @@ a.contact-item:hover svg {
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes slideUp {
@@ -947,14 +1182,48 @@ a.contact-item:hover svg {
   40% { transform: scale(1); opacity: 1; }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 900px) {
+  .editorial-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .cv-sidebar {
+    position: static;
+  }
+
+  .section-nav {
+    display: none;
+  }
+
+  .cv-contacts {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+
+  .cv-sheet {
+    padding: 30px 24px;
+  }
+}
+
+@media (max-width: 640px) {
   .page-wrapper {
     padding: 16px 12px 96px;
   }
 
+  .topbar-inner {
+    padding: 10px 14px;
+  }
+
+  .sidebar-card,
   .cv-sheet {
-    padding: 28px 22px;
+    padding: 24px 20px;
     border-radius: var(--radius-md);
+  }
+
+  .highlights-strip {
+    grid-template-columns: 1fr;
   }
 
   .entry-header {
@@ -986,7 +1255,7 @@ a.contact-item:hover svg {
 }
 
 /* ==========================================================================
-   Print / Save as PDF Styles
+   Print / Save as PDF — Classic Executive Layout
    ========================================================================== */
 @media print {
   .no-print {
@@ -996,7 +1265,7 @@ a.contact-item:hover svg {
   body {
     background: #ffffff !important;
     color: #111827 !important;
-    font-size: 11pt;
+    font-size: 10.5pt;
   }
 
   .page-wrapper {
@@ -1005,11 +1274,51 @@ a.contact-item:hover svg {
     max-width: 100%;
   }
 
+  .editorial-layout {
+    display: block;
+  }
+
+  .cv-sidebar {
+    position: static;
+    margin-bottom: 18px;
+  }
+
+  .sidebar-card {
+    box-shadow: none !important;
+    border: none !important;
+    border-bottom: 1px solid #d1d5db !important;
+    border-radius: 0 !important;
+    padding: 0 0 14px !important;
+    background: #ffffff !important;
+  }
+
+  .cv-contacts {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    border-top: none !important;
+    padding-top: 0 !important;
+    margin-top: 10px !important;
+  }
+
   .cv-sheet {
     box-shadow: none !important;
     border: none !important;
     padding: 0 !important;
     background: #ffffff !important;
+  }
+
+  .highlights-strip {
+    display: none !important;
+  }
+
+  .timeline-track {
+    padding-left: 0 !important;
+  }
+
+  .timeline-track::before,
+  .timeline-track .entry-item::before {
+    display: none !important;
   }
 
   .skill-group {
