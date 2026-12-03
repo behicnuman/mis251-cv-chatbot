@@ -1,0 +1,95 @@
+{
+  "name": "Behiç Numan Oruç",
+  "title": "Management Information Systems Student & AI Data Specialist",
+  "location": "Istanbul, Turkey",
+  "contact": {
+    "phone": "+90 553 658 88 17",
+    "email": "behicnuman@gmail.com",
+    "linkedin": "https://linkedin.com/in/behicnuman",
+    "github": "",
+    "website": ""
+  },
+  "summary": "Management Information Systems (MIS) student at Boğaziçi University with a strong specialization in the AI landscape and data-driven solutions. Proven experience in Large Language Model (LLM) training at global AI firms including xAI and Scale AI. Possesses a technical mindset with proficiency in RLHF methodologies, data provisioning, and software development, aiming to deliver innovative solutions in technology-centric projects.",
+  "education": [
+    {
+      "institution": "Boğaziçi University",
+      "location": "Istanbul, Turkey",
+      "degree": "Bachelor of Science in Management Information Systems",
+      "period": "Sep 2021 – Present",
+      "details": [
+        "Relevant Coursework: System Analysis and Design, Introduction to Database, Web-Based Application Programming, Data Analytics, Information Technology Infrastructures, Management Principles."
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "xAI",
+      "location": "San Francisco, CA (Remote)",
+      "role": "AI Trainer / Data Specialist",
+      "period": "Dec 2025 – Present",
+      "highlights": [
+        "Successfully completed 1,200+ prompt evaluations and rankings to optimize model reasoning and response quality.",
+        "Provided high-fidelity training data for diverse AI projects to enhance the performance of next-generation LLMs.",
+        "Collaborated on model training initiatives by identifying and curating complex datasets for various project requirements."
+      ]
+    },
+    {
+      "company": "Scale AI",
+      "location": "San Francisco, CA (Remote)",
+      "role": "AI Trainer",
+      "period": "Sep 2024 – Oct 2025",
+      "highlights": [
+        "Utilized RLHF (Reinforcement Learning from Human Feedback) methodologies to rank and classify model outputs for Large Language Model (LLM) optimization.",
+        "Assisted in creating high-quality training benchmarks to ensure accuracy and alignment in model responses."
+      ]
+    },
+    {
+      "company": "Season Artisan Bakery",
+      "location": "Istanbul, Turkey",
+      "role": "Barista",
+      "period": "Apr 2023 – Dec 2024",
+      "highlights": [
+        "Delivered personalized service to an upscale clientele, managing inventory tracking and financial operations with high attention to detail in a fast-paced environment."
+      ]
+    }
+  ],
+  "projects": [],
+  "extracurriculars": [
+    {
+      "organization": "Boğaziçi University Business & Economics Club (BÜİK)",
+      "location": "Istanbul, Turkey",
+      "role": "Active Member",
+      "period": "Oct 2023 – Jun 2024",
+      "highlights": [
+        "Contributed to team-led business events and supported communication strategies for various organizational activities."
+      ]
+    }
+  ],
+  "skills": {
+    "programmingAndTools": [
+      "Python",
+      "SQL",
+      "HTML/CSS",
+      "JavaScript",
+      "Google Workspace",
+      "MS Office"
+    ],
+    "coreCompetencies": [
+      "LLM Training (RLHF)",
+      "Data Provisioning",
+      "System Analysis",
+      "Problem Solving",
+      "Analytical Thinking"
+    ],
+    "languages": [
+      "Turkish (Native)",
+      "English (Fluent)"
+    ]
+  },
+  "suggestedQuestions": [
+    "Tell me about Behiç's AI experience at xAI and Scale AI",
+    "What are Behiç's technical skills and programming tools?",
+    "What is Behiç studying at Boğaziçi University?",
+    "Summarize Behiç's background in 3 bullet points"
+  ]
+}

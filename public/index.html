@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Behiç Numan Oruç — Interactive CV &amp; AI Assistant</title>
+  <meta name="description" content="Interactive Curriculum Vitae of Behiç Numan Oruç (Management Information Systems at Boğaziçi University, AI Trainer at xAI &amp; Scale AI) featuring an AI CV Chatbot and dynamic PDF CV upload." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script>
+    // Apply saved or preferred theme before first paint to avoid flicker
+    (function () {
+      try {
+        var saved = localStorage.getItem('cv-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- Sticky Minimalist Top Toolbar -->
+  <nav class="topbar no-print" aria-label="Page controls">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <span class="brand-monogram" id="brand-monogram" aria-hidden="true">BO</span>
+        <div class="brand-meta">
+          <span class="brand-name" id="topbar-name">Behiç Numan Oruç</span>
+          <span class="brand-status" id="cv-mode-badge">Default CV</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-secondary" id="btn-upload-cv" title="Upload another CV in PDF format">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span>Upload CV (PDF)</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost hidden" id="btn-reset-cv" title="Restore Behiç Numan Oruç's default CV">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span>Reset to Default</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost" id="btn-print-cv" title="Print or save CV as PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span class="hide-sm">Print / PDF</span>
+        </button>
+
+        <button type="button" class="btn-icon" id="btn-theme-toggle" aria-label="Toggle color theme" title="Toggle Light / Dark theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main CV Document -->
+  <main class="page-wrapper">
+    <article class="cv-sheet" id="cv-root" aria-live="polite">
+      <!-- Hero / Header -->
+      <header class="cv-hero" id="cv-hero">
+        <div class="hero-main">
+          <h1 class="cv-name" id="cv-name">Behiç Numan Oruç</h1>
+          <p class="cv-title" id="cv-title">Management Information Systems Student &amp; AI Data Specialist</p>
+        </div>
+        <div class="cv-contacts" id="cv-contacts"></div>
+      </header>
+
+      <!-- Professional Summary -->
+      <section class="cv-section" id="section-summary">
+        <h2 class="section-heading">Professional Summary</h2>
+        <p class="summary-text" id="cv-summary"></p>
+      </section>
+
+      <!-- Work Experience -->
+      <section class="cv-section" id="section-experience">
+        <h2 class="section-heading">Work Experience</h2>
+        <div class="timeline-list" id="cv-experience"></div>
+      </section>
+
+      <!-- Education -->
+      <section class="cv-section" id="section-education">
+        <h2 class="section-heading">Education</h2>
+        <div class="timeline-list" id="cv-education"></div>
+      </section>
+
+      <!-- Projects (dynamically shown when present) -->
+      <section class="cv-section hidden" id="section-projects">
+        <h2 class="section-heading">Projects</h2>
+        <div class="timeline-list" id="cv-projects"></div>
+      </section>
+
+      <!-- Extracurricular Activities & Volunteering -->
+      <section class="cv-section hidden" id="section-extracurriculars">
+        <h2 class="section-heading">Extracurricular Activities &amp; Volunteering</h2>
+        <div class="timeline-list" id="cv-extracurriculars"></div>
+      </section>
+
+      <!-- Skills & Languages -->
+      <section class="cv-section" id="section-skills">
+        <h2 class="section-heading">Skills &amp; Languages</h2>
+        <div class="skills-grid" id="cv-skills"></div>
+      </section>
+    </article>
+
+    <footer class="page-footer no-print">
+      <p>Interactive CV &amp; AI Assistant &middot; Upload any PDF resume to explore it with Gemini AI</p>
+    </footer>
+  </main>
+
+  <!-- PDF Upload Modal -->
+  <div class="modal-backdrop hidden no-print" id="upload-modal" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="upload-modal-title">Upload Custom CV (PDF)</h2>
+          <p class="modal-subtitle">Replace the active CV view and retrain the AI chatbot for your session.</p>
+        </div>
+        <button type="button" class="btn-icon" id="btn-close-modal" aria-label="Close upload dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose or drag and drop a PDF file">
+        <input type="file" id="pdf-file-input" accept="application/pdf,.pdf" class="sr-only" />
+        <div class="dropzone-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <polyline points="9 15 12 12 15 15"></polyline>
+          </svg>
+        </div>
+        <p class="dropzone-title">Drag &amp; drop a PDF file here, or <span class="dropzone-link">browse</span></p>
+        <p class="dropzone-hint">Text-based PDF up to 5 MB &middot; Stored only in your current browser session</p>
+      </div>
+
+      <div class="upload-loading hidden" id="upload-loading">
+        <div class="spinner" aria-hidden="true"></div>
+        <div>
+          <p class="loading-title">Analyzing PDF with Gemini AI...</p>
+          <p class="loading-subtitle">Extracting sections, experience, and skills</p>
+        </div>
+      </div>
+
+      <div class="upload-error hidden" id="upload-error" role="alert"></div>
+    </div>
+  </div>
+
+  <!-- Floating AI Chatbot Widget -->
+  <aside class="chat-widget no-print" aria-label="AI CV Assistant">
+    <div class="chat-panel hidden" id="chat-panel" role="dialog" aria-label="Chat with CV Assistant">
+      <header class="chat-header">
+        <div class="chat-header-info">
+          <div class="chat-avatar" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"></path>
+              <path d="M5 20v-2a7 7 0 0 1 14 0v2"></path>
+            </svg>
+          </div>
+          <div>
+            <h2 class="chat-title" id="chat-title">Behiç's CV Assistant</h2>
+            <p class="chat-subtitle">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="chat-subtitle-text">Grounded in active CV</span>
+            </p>
+          </div>
+        </div>
+        <div class="chat-header-actions">
+          <button type="button" class="btn-icon btn-icon-sm" id="chat-reset-btn" title="Clear conversation" aria-label="Clear conversation">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+          </button>
+          <button type="button" class="btn-icon btn-icon-sm" id="chat-close-btn" title="Minimize chat" aria-label="Minimize chat">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+
+      <div class="quick-questions" id="quick-questions" aria-label="Suggested questions"></div>
+
+      <form class="chat-form" id="chat-form">
+        <textarea
+          id="chat-input"
+          class="chat-input"
+          rows="1"
+          placeholder="Ask anything about this CV..."
+          maxlength="2000"
+          aria-label="Ask a question about the CV"
+        ></textarea>
+        <button type="submit" class="chat-send-btn" id="chat-send-btn" aria-label="Send message">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <button type="button" class="chat-fab" id="chat-toggle-btn" aria-expanded="false" aria-controls="chat-panel">
+      <svg class="fab-icon-chat" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span class="fab-label">Ask AI about CV</span>
+    </button>
+  </aside>
+
+  <script src="/app.js"></script>
+</body>
+</html>
